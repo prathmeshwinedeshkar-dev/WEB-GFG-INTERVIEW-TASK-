@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFG VIT Pune — Web Development Interview Slots (2026–27)</title>
+  <meta
+    name="description"
+    content="Interactive interview slot tracker for GeeksforGeeks Student Chapter VIT Pune Coordinator Recruitment 2026–27 — Web Development Panel. Search, filter, time interviews, and manage all 103 candidate slots."
+  />
+  <meta property="og:title" content="GFG VIT Pune — Web Dev Interview Slot Tracker" />
+  <meta property="og:description" content="Live queue, search, timer, and evaluation tracker for 103 Web Development Coordinator candidates (2026–27)." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#2f8d46" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f8d46'/%3E%3Cpath d='M24 22L14 32l10 10M40 22l10 10-10 10M35 18l-6 28' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">GeeksforGeeks <span class="brand-accent">VIT Pune</span></span>
+          <span class="brand-sub">Web Dev Panel · 2026–27</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Primary actions">
+        <button type="button" class="btn btn-primary" id="openAddModalBtn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span class="btn-label">Add Slot</span>
+        </button>
+
+        <button type="button" class="btn btn-secondary" id="exportCsvBtn" title="Download current list as CSV">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label">Export CSV</span>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="printBtn" aria-label="Print slot list" title="Print slot list">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle light/dark theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <!-- Hero + Live Queue Spotlight -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Coordinator Recruitment 2026–27
+        </div>
+        <h1 id="hero-title" class="hero-title">
+          Web Development<br />
+          <span class="text-gradient">Interview Slot List</span>
+        </h1>
+        <p class="hero-desc">
+          Manage all 103 candidate slots seamlessly—search instantly, run a live interview timer, update statuses, and save interviewer notes right in your browser.
+        </p>
+        <div class="hero-meta">
+          <span class="meta-chip">
+            <strong>Batch 1:</strong> Slots 01–52
+          </span>
+          <span class="meta-chip">
+            <strong>Batch 2:</strong> Slots 53–103
+          </span>
+          <span class="meta-chip">
+            <strong>Storage:</strong> Auto-saved locally
+          </span>
+        </div>
+      </div>
+
+      <!-- Live Queue Controller Card -->
+      <aside class="spotlight-card" aria-label="Live interview queue controller">
+        <div class="spotlight-top">
+          <span class="spotlight-badge" id="spotlightBadge">Queue Ready</span>
+          <span class="spotlight-timer mono" id="spotlightTimer" aria-live="off">00:00</span>
+        </div>
+
+        <div class="spotlight-body">
+          <div class="spotlight-label">Now Interviewing</div>
+          <div class="spotlight-candidate">
+            <span class="spotlight-slot mono" id="spotlightSlot">--</span>
+            <div class="spotlight-info">
+              <div class="spotlight-name" id="spotlightName">No active candidate</div>
+              <div class="spotlight-sub" id="spotlightSub">Press “Call Next” to begin interviews</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="spotlight-controls">
+          <button type="button" class="btn btn-primary btn-sm" id="callOrCompleteBtn">
+            Call Next Candidate
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="timerToggleBtn" disabled>
+            Start Timer
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="undoBtn" disabled title="Undo last status change">
+            Undo
+          </button>
+        </div>
+
+        <div class="spotlight-footer">
+          <span class="next-label">Next up:</span>
+          <span class="next-value" id="nextUpLabel">Slot 01 · Roshani More</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Print-only Header -->
+    <div class="print-header">
+      <h2>GeeksforGeeks Student Chapter — VIT Pune</h2>
+      <p>Coordinator Recruitment 2026–27 · Web Development Panel · Interview Slot List</p>
+    </div>
+
+    <!-- Stats Row -->
+    <section class="stats-section" aria-label="Recruitment progress overview">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-label">Total Slots</div>
+          <div class="stat-value mono" id="statTotal">103</div>
+        </article>
+        <article class="stat-card stat-completed">
+          <div class="stat-label">Completed</div>
+          <div class="stat-value mono" id="statCompleted">0</div>
+        </article>
+        <article class="stat-card stat-active">
+          <div class="stat-label">In Progress</div>
+          <div class="stat-value mono" id="statActive">0</div>
+        </article>
+        <article class="stat-card stat-waiting">
+          <div class="stat-label">Waiting</div>
+          <div class="stat-value mono" id="statWaiting">103</div>
+        </article>
+        <article class="stat-card stat-absent">
+          <div class="stat-label">Absent</div>
+          <div class="stat-value mono" id="statAbsent">0</div>
+        </article>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-caption">
+          <span id="progressText">0% complete</span>
+          <button type="button" class="link-btn" id="openResetModalBtn">Reset all progress</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter & View Controls -->
+    <section class="toolbar" aria-label="Search and filter candidates">
+      <div class="toolbar-row toolbar-top">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search by candidate name or slot number..."
+            aria-label="Search by candidate name or slot number"
+            autocomplete="off"
+          />
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="Clear search" hidden>&times;</button>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="sr-only" for="sortSelect">Sort candidates</label>
+          <select id="sortSelect" class="select-input">
+            <option value="slot-asc">Sort: Slot 01 → 103</option>
+            <option value="slot-desc">Sort: Slot 103 → 01</option>
+            <option value="name-asc">Sort: Name A → Z</option>
+            <option value="name-desc">Sort: Name Z → A</option>
+            <option value="status">Sort: Status</option>
+          </select>
+
+          <div class="view-toggle" role="group" aria-label="Switch layout view">
+            <button type="button" class="view-btn active" id="viewTableBtn" data-view="table" aria-pressed="true" title="Table view">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" y1="6" x2="21" y2="6"></line>
+                <line x1="8" y1="12" x2="21" y2="12"></line>
+                <line x1="8" y1="18" x2="21" y2="18"></line>
+                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+              </svg>
+            </button>
+            <button type="button" class="view-btn" id="viewGridBtn" data-view="grid" aria-pressed="false" title="Card grid view">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar-row toolbar-bottom">
+        <div class="pill-group" role="group" aria-label="Filter by batch" id="batchFilters">
+          <button type="button" class="pill active" data-batch="all">All Batches</button>
+          <button type="button" class="pill" data-batch="1">Batch 1 <span class="pill-muted">01–52</span></button>
+          <button type="button" class="pill" data-batch="2">Batch 2 <span class="pill-muted">53–103</span></button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Filter by status" id="statusFilters">
+          <button type="button" class="pill active" data-status="all">All</button>
+          <button type="button" class="pill" data-status="waiting">Waiting</button>
+          <button type="button" class="pill" data-status="in-progress">In Progress</button>
+          <button type="button" class="pill" data-status="completed">Completed</button>
+          <button type="button" class="pill" data-status="absent">Absent</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Counter -->
+    <div class="results-bar">
+      <span id="resultsCount">Showing 103 of 103 candidates</span>
+      <button type="button" class="link-btn" id="clearFiltersBtn" hidden>Clear active filters</button>
+    </div>
+
+    <!-- Table View -->
+    <section id="tableContainer" class="table-card" aria-label="Interview slots table">
+      <div class="table-scroll">
+        <table class="slot-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-slot">Slot</th>
+              <th scope="col" class="col-name">Candidate Name</th>
+              <th scope="col" class="col-batch">Batch</th>
+              <th scope="col" class="col-status">Status</th>
+              <th scope="col" class="col-rating">Rating</th>
+              <th scope="col" class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Card Grid View -->
+    <section id="gridContainer" class="card-grid" aria-label="Interview slots cards" hidden></section>
+
+    <!-- Empty State -->
+    <section id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h3>No matching candidates found</h3>
+      <p>Try a different name, slot number, or clear your current filters.</p>
+      <button type="button" class="btn btn-secondary" id="emptyResetBtn">Clear Filters</button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>GeeksforGeeks Student Chapter — VIT Pune</strong> · Coordinator Recruitment 2026–27 (Web Development Panel)
+      </p>
+      <p class="footer-note">
+        103 candidate slots imported from the official interview slot list PDF. Changes save automatically in your browser.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Candidate Detail / Evaluation Modal -->
+  <div class="modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailModalName" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-candidate-head">
+          <div class="avatar" id="detailAvatar" aria-hidden="true">RM</div>
+          <div>
+            <div class="modal-meta-row">
+              <span class="slot-badge mono" id="detailSlot">01</span>
+              <span class="batch-tag" id="detailBatch">Batch 1</span>
+            </div>
+            <h2 id="detailModalName" class="modal-title">Candidate Name</h2>
+          </div>
+        </div>
+        <button type="button" class="btn btn-icon modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Timer Box -->
+        <div class="modal-timer-box">
+          <div>
+            <div class="field-label">Interview Duration</div>
+            <div class="modal-timer mono" id="modalTimerDisplay">00:00</div>
+          </div>
+          <div class="modal-timer-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="modalTimerToggleBtn">Start</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="modalTimerResetBtn">Reset</button>
+          </div>
+        </div>
+
+        <!-- Status Selector -->
+        <div class="field-group">
+          <span class="field-label">Interview Status</span>
+          <div class="status-picker" id="modalStatusPicker" role="group" aria-label="Select candidate status">
+            <button type="button" class="status-option" data-value="waiting">Waiting</button>
+            <button type="button" class="status-option" data-value="in-progress">In Progress</button>
+            <button type="button" class="status-option" data-value="completed">Completed</button>
+            <button type="button" class="status-option" data-value="absent">Absent</button>
+          </div>
+        </div>
+
+        <!-- Star Rating -->
+        <div class="field-group">
+          <span class="field-label">Quick Score (Optional)</span>
+          <div class="star-picker" id="modalStarPicker" role="group" aria-label="Rate candidate from 1 to 5 stars">
+            <button type="button" class="star-btn" data-star="1" aria-label="1 star">★</button>
+            <button type="button" class="star-btn" data-star="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn" data-star="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn" data-star="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn" data-star="5" aria-label="5 stars">★</button>
+            <button type="button" class="btn btn-ghost btn-xs" id="clearRatingBtn">Clear</button>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="field-group">
+          <label for="modalNotesInput" class="field-label">Interviewer Notes</label>
+          <textarea
+            id="modalNotesInput"
+            class="textarea-input"
+            rows="4"
+            placeholder="Strong HTML/CSS fundamentals, built a portfolio in React, good communication..."
+          ></textarea>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-ghost btn-sm" id="deleteCandidateBtn" hidden>
+          Remove Walk-in
+        </button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="button" class="btn btn-primary" id="saveDetailBtn">Save Evaluation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Walk-in Candidate Modal -->
+  <div class="modal-backdrop" id="addModal" role="dialog" aria-modal="true" aria-labelledby="addModalTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="addModalTitle" class="modal-title">Add Walk-in Candidate</h2>
+          <p class="modal-subtitle">Automatically assigned the next open slot number.</p>
+        </div>
+        <button type="button" class="btn btn-icon modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+
+      <form id="addCandidateForm" class="modal-body" novalidate>
+        <div class="field-group">
+          <label for="addNameInput" class="field-label">Candidate Full Name</label>
+          <input type="text" id="addNameInput" class="text-input" placeholder="e.g. Rohan Kulkarni" required maxlength="80" />
+          <span class="field-error" id="addNameError" hidden>Please enter the candidate's name.</span>
+        </div>
+
+        <div class="field-group">
+          <label for="addBatchSelect" class="field-label">Batch Assignment</label>
+          <select id="addBatchSelect" class="select-input full-width">
+            <option value="2">Batch 2 (Slots 53+)</option>
+            <option value="1">Batch 1 (Slots 01–52)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="addNoteInput" class="field-label">Initial Note (Optional)</label>
+          <input type="text" id="addNoteInput" class="text-input" placeholder="Walk-in referral, preferred timing, etc." maxlength="140" />
+        </div>
+
+        <div class="modal-footer modal-footer-inline">
+          <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Slot List</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" hidden>
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="resetModalTitle" class="modal-title">Reset all progress?</h2>
+        <button type="button" class="btn btn-icon modal-close" data-close-modal aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          This restores the original 103 candidates from the PDF list and clears all statuses, ratings, notes, timers, and added walk-ins.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmResetBtn">Yes, Reset Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
